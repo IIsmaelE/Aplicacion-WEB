@@ -51,6 +51,11 @@ ${el.titulo}
 <p>
 ${el.descripcion}
 </p>
+
+<div class="flex flex-wrap gap-2 mt-2 mb-2">
+${etiquetas}
+</div>
+
 <img
 src="${el.imagenUrl}"
 class="w-full h-48 object-cover rounded my-3">
