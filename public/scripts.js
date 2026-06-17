@@ -80,6 +80,14 @@ Editar
 </button>
 
 <button
+onclick="cambiarArchivos('${el._id}')"
+class="bg-blue-600 text-white px-3 py-2 rounded">
+
+Cambiar Archivos
+
+</button>
+
+<button
 onclick="eliminar('${el._id}')"
 class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">
 Eliminar
@@ -141,3 +149,12 @@ tags
 );
 cargarDatos();
 }
+
+async function cambiarArchivos(id){
+
+const imagen =
+prompt(
+"Nuevo nombre de imagen (solo ejemplo)"
+);
+
+}   

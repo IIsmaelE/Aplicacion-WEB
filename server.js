@@ -174,3 +174,55 @@ res.json(actualizado);
 res.status(500).json(error);
 }
 });
+
+
+
+app.put(
+"/api/multimedia/archivos/:id",
+
+upload.fields([
+{
+name:"imagen",
+maxCount:1
+},
+{
+name:"audio",
+maxCount:1
+}
+]),
+
+async(req,res)=>{
+
+const actualizacion = {};
+
+if(req.files.imagen){
+
+actualizacion.imagenUrl =
+"/imagenes/" +
+req.files.imagen[0].filename;
+
+}
+
+if(req.files.audio){
+
+actualizacion.audioUrl =
+"/audios/" +
+req.files.audio[0].filename;
+
+}
+
+const actualizado =
+await Multimedia.findByIdAndUpdate(
+
+req.params.id,
+
+actualizacion,
+
+{ new:true }
+
+);
+
+res.json(actualizado);
+
+}
+);
