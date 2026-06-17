@@ -8,7 +8,7 @@ require("multer");
 const path =
 require("path");
 const Multimedia =
-require("./models/Multimedia");
+require("./models/multimedia");
 const app =
 express();
 app.use(express.json());
