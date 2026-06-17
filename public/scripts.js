@@ -33,8 +33,8 @@ await res.json();
 contenedor.innerHTML = "";
 elementos.forEach(el=>{
 contenedor.innerHTML += `
-<div class="bg-white rounded-xl shadow p-4">
-<h3 class="text-xl font-bold">
+<div class="bg-zinc-900 border border-zinc-700 rounded-xl shadow p-4">
+<h3 class="text-xl font-bold text-orange-500">
 ${el.titulo}
 </h3>
 <p>
@@ -53,7 +53,7 @@ src="${el.audioUrl}">
 class="mt-3 flex gap-2">
 <button
 onclick="eliminar('${el._id}')"
-class="bg-red-500 text-white px-3 py-2 rounded">
+class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">
 Eliminar
 </button>
 </div>
