@@ -81,9 +81,9 @@ Editar
 
 <button
 onclick="cambiarArchivos('${el._id}')"
-class="bg-blue-600 text-white px-3 py-2 rounded">
+class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded">
 
-Cambiar Archivos
+Editar Archivos
 
 </button>
 
@@ -150,11 +150,66 @@ tags
 cargarDatos();
 }
 
+
+
 async function cambiarArchivos(id){
 
-const imagen =
-prompt(
-"Nuevo nombre de imagen (solo ejemplo)"
+const imagenInput =
+document.createElement("input");
+
+imagenInput.type = "file";
+imagenInput.accept = "image/*";
+
+imagenInput.onchange = async ()=>{
+
+const audioInput =
+document.createElement("input");
+
+audioInput.type = "file";
+audioInput.accept = "audio/*";
+
+audioInput.onchange = async ()=>{
+
+const datos =
+new FormData();
+
+if(imagenInput.files[0]){
+
+datos.append(
+"imagen",
+imagenInput.files[0]
 );
 
-}   
+}
+
+if(audioInput.files[0]){
+
+datos.append(
+"audio",
+audioInput.files[0]
+);
+
+}
+
+await fetch(
+
+`${API_URL}/archivos/${id}`,
+
+{
+method:"PUT",
+body:datos
+}
+
+);
+
+cargarDatos();
+
+};
+
+audioInput.click();
+
+};
+
+imagenInput.click();
+
+}

@@ -193,11 +193,13 @@ maxCount:1
 
 async(req,res)=>{
 
-const actualizacion = {};
+try{
+
+const cambios = {};
 
 if(req.files.imagen){
 
-actualizacion.imagenUrl =
+cambios.imagenUrl =
 "/imagenes/" +
 req.files.imagen[0].filename;
 
@@ -205,7 +207,7 @@ req.files.imagen[0].filename;
 
 if(req.files.audio){
 
-actualizacion.audioUrl =
+cambios.audioUrl =
 "/audios/" +
 req.files.audio[0].filename;
 
@@ -216,7 +218,7 @@ await Multimedia.findByIdAndUpdate(
 
 req.params.id,
 
-actualizacion,
+cambios,
 
 { new:true }
 
@@ -224,5 +226,10 @@ actualizacion,
 
 res.json(actualizado);
 
+}catch(error){
+
+res.status(500).json(error);
+
 }
-);
+
+});
