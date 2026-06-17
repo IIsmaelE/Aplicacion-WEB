@@ -8,6 +8,7 @@ const contenedor =
 document.getElementById(
 "contenedor"
 );
+
 formulario.addEventListener(
 "submit",
 async (e)=>{
@@ -25,13 +26,23 @@ formulario.reset();
 cargarDatos();
 }
 );
+
 async function cargarDatos(){
 const res =
 await fetch(API_URL);
 const elementos =
 await res.json();
 contenedor.innerHTML = "";
+
 elementos.forEach(el=>{
+
+const etiquetas =
+(el.tags || [])
+.map(tag =>
+`<span class="bg-orange-600 px-2 py-1 rounded text-sm">${tag}</span>`
+)
+.join("");
+
 contenedor.innerHTML += `
 <div class="bg-zinc-900 border border-zinc-700 rounded-xl shadow p-4">
 <h3 class="text-xl font-bold text-orange-500">
@@ -51,6 +62,18 @@ src="${el.audioUrl}">
 </audio>
 <div
 class="mt-3 flex gap-2">
+
+<button
+onclick="editar(
+'${el._id}',
+'${el.titulo}',
+'${el.descripcion}',
+'${(el.tags || []).join(",")}'
+)"
+class="bg-orange-600 text-white px-3 py-2 rounded">
+Editar
+</button>
+
 <button
 onclick="eliminar('${el._id}')"
 class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">
@@ -61,6 +84,7 @@ Eliminar
 `;
 });
 }
+
 async function eliminar(id){
 await fetch(
 `${API_URL}/${id}`,
@@ -71,3 +95,44 @@ method:"DELETE"
 cargarDatos();
 }
 cargarDatos();
+
+
+async function editar(
+id,
+tituloActual,
+descripcionActual,
+tagsActuales
+){
+const titulo =
+prompt(
+"Nuevo título:",
+tituloActual
+);
+if(!titulo) return;
+const descripcion =
+prompt(
+"Nueva descripción:",
+descripcionActual
+);
+const tags =
+prompt(
+"Tags separados por comas:",
+tagsActuales
+);
+await fetch(
+`${API_URL}/${id}`,
+{
+method:"PUT",
+headers:{
+"Content-Type":
+"application/json"
+},
+body:JSON.stringify({
+titulo,
+descripcion,
+tags
+})
+}
+);
+cargarDatos();
+}

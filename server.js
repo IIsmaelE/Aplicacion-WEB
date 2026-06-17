@@ -149,3 +149,28 @@ console.log(
 );
 }
 );
+
+
+app.put(
+"/api/multimedia/:id",
+async(req,res)=>{
+try{
+const actualizado =
+await Multimedia.findByIdAndUpdate(
+req.params.id,
+{
+titulo:req.body.titulo,
+descripcion:req.body.descripcion,
+tags:req.body.tags
+? req.body.tags.split(",")
+: []
+},
+{
+new:true
+}
+);
+res.json(actualizado);
+}catch(error){
+res.status(500).json(error);
+}
+});
